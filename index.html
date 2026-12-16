@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Claude Brûlée</title>
+<meta name="apple-mobile-web-app-title" content="Claude Brûlée">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0E0E0F);--ink:light-dark(#141414,#F2F2F0);--mute:light-dark(#6B6B6B,#9A9A97);--line:light-dark(#E6E6E3,#262627);--acc:light-dark(#E2432A,#FF6B50);--on:#FFFFFF;--soft:light-dark(#F4F3F0,#18181A);--tint:light-dark(#FCE9E4,#2A1714);--ok:light-dark(#2F8F4E,#5CCB7E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Onest,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.025em;margin:0}
+a{color:inherit}
+button{font:inherit;font-weight:500;color:inherit;min-height:48px;border-radius:999px;border:0;background:var(--soft);padding:0 18px;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);color:var(--on);font-weight:700}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.bleed{margin-left:calc(-1*max(20px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(20px,env(safe-area-inset-right,0px)))}
+.mute{color:var(--mute)}
+body.has-t{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+@media(min-width:760px){.bleed{margin-left:0;margin-right:0;border-radius:6px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;min-height:52px}
+.brand{text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.brand{display:inline-flex;align-items:center;gap:9px}
+.brand svg{width:24px;height:24px;flex:none}
+.brand .l1{font-weight:500;margin-right:.28em}
+</style>
+<header class="top"><div class="wrap"><a class="brand" href="#" aria-label="Claude Brûlée, domov"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="6.5" fill="var(--acc)"/><path d="M8 12.5l2.5-1.5 1.8 1.4 2.2-1.6 1.5 1" fill="none" stroke="var(--bg)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="l1">Claude</span>Brûlée</span></a></div></header>
+
+<main id="app" class="wrap"><p class="mute" style="padding:40px 0">Načítavam recepty…</p></main>
+
+<style>
+.hero{padding:12px 0 4px}
+.hero h1{font-size:clamp(44px,13vw,64px);letter-spacing:-.04em}
+.hero p{margin:10px 0 18px;color:var(--mute);font-size:18px;max-width:28ch}
+.hero .pic{background:var(--soft);aspect-ratio:16/10;max-height:44vh;width:auto;overflow:hidden}
+.hero .pic img,.rc .pic img,.art img{display:block;width:100%;height:100%;object-fit:cover}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 20px;padding:8px 0}
+.rc{display:block;text-decoration:none}
+.rc .pic{background:var(--soft);aspect-ratio:16/10;border-radius:6px;overflow:hidden}
+.rc h2{font-size:26px;margin-top:12px}
+.rc p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:34px 0 12px;padding-top:14px;border-top:2px solid var(--ink)}
+.sec h2{font-size:22px}
+.note{font-size:14px;color:var(--mute);margin:18px 0}
+</style>
+
+<style>
+.back{display:inline-flex;align-items:center;margin:4px 0 8px;text-decoration:none;color:var(--mute);min-height:44px;font-weight:500}
+.art{background:var(--soft);aspect-ratio:16/10;max-height:40vh;overflow:hidden;margin-bottom:20px}
+.rh h1{font-size:clamp(38px,10vw,54px);letter-spacing:-.035em}
+.chips{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 22px;color:var(--mute);font-size:15px}
+.chip+.chip::before{content:"·";margin-right:14px}
+.por{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+.por .lb{flex:1;font-weight:500}
+.por .n{font-size:24px;font-weight:800;min-width:3.6em;text-align:center;line-height:1.1}
+.por .n small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.por button{width:48px;padding:0;font-size:22px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.acts .pri{flex:1 1 100%;min-height:56px;font-size:18px}
+.grp{margin:30px 0 4px;font-size:20px}
+.ing{list-style:none;margin:0;padding:0}
+.ing li{border-bottom:1px solid var(--line)}
+.ing label{display:flex;gap:14px;align-items:center;padding:12px 0;min-height:52px;cursor:pointer}
+.ing input,.sl input{width:22px;height:22px;accent-color:var(--acc);flex:none;margin:0}
+.ing .a{font-weight:700;display:inline-block;min-width:4.6em}
+.ing input:checked~span{text-decoration:line-through;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps .k{font-size:28px;font-weight:800;color:var(--acc);line-height:1;letter-spacing:-.03em}
+.steps h3{font-size:18px;letter-spacing:-.01em;margin-bottom:4px}
+.steps p{margin:0;font-size:16px}
+.tb{display:inline-block;margin-top:8px;font-size:14px;color:var(--acc);font-weight:700}
+.warn{border-left:3px solid var(--acc);padding:4px 0 4px 14px;font-size:15px;margin:22px 0}
+</style>
+
+<style>
+.cook{padding-top:4px;min-height:72vh;display:flex;flex-direction:column}
+.ch{display:flex;align-items:center;gap:12px}
+.ch .x{width:44px;padding:0;font-size:20px}
+.ch .c{flex:1;font-weight:500;color:var(--mute);font-size:15px}
+.bar{height:3px;background:var(--line);margin:12px 0}
+.bar i{display:block;height:100%;background:var(--acc)}
+.wl{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.wl b{width:8px;height:8px;border-radius:50%;background:var(--mute);display:inline-block}
+.wl.on b{background:var(--ok)}
+.bign{display:flex;align-items:flex-end;gap:10px;margin-top:18px}
+.bign b{font-size:clamp(96px,30vw,140px);font-weight:800;line-height:.78;letter-spacing:-.06em;color:var(--acc)}
+.bign span{font-size:15px;color:var(--mute);padding-bottom:4px}
+.cook h2{font-size:clamp(30px,8.4vw,44px);letter-spacing:-.035em;margin:18px 0 12px}
+.cook .tx{font-size:clamp(20px,5.4vw,25px);line-height:1.45;margin:0}
+.tmr{margin:24px 0 8px;background:var(--ink);color:var(--bg);border-radius:6px;padding:18px;display:grid;gap:12px}
+.tmr .top2{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tmr .t{font-size:clamp(54px,17vw,80px);font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tmr .l{font-size:15px;opacity:.8}
+.tmr .row{display:flex;gap:8px;flex-wrap:wrap}
+.tmr .row button{flex:1;min-width:90px;background:transparent;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent)}
+.tmr .row .pri{background:var(--acc);color:var(--on);border:0}
+.tmr.run .t{color:var(--acc)}
+.nav{margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;padding:20px 0 8px}
+.nav button{min-height:58px;font-size:18px}
+</style>
+
+<style>
+.shop h1{font-size:clamp(38px,10vw,54px);letter-spacing:-.035em;margin:10px 0 18px}
+.add{display:flex;gap:8px}
+.add input{flex:1;font:inherit;font-size:16px;min-height:50px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);padding:0 18px}
+.sl{list-style:none;padding:0;margin:14px 0 18px}
+.sl li{border-bottom:1px solid var(--line)}
+.sl label{display:flex;gap:14px;align-items:center;padding:12px 0;min-height:52px}
+.sl small{display:block;color:var(--mute);font-size:13px}
+.sl input:checked+span{text-decoration:line-through;color:var(--mute)}
+.empty{padding:30px 0;color:var(--mute);max-width:32ch}
+.sa{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tms{display:flex;gap:8px;overflow-x:auto;padding:8px max(20px,env(safe-area-inset-left,0px)) 0}
+.tms button{flex:none;min-height:38px;font-size:15px;display:flex;gap:8px;align-items:center;background:var(--ink);color:var(--bg)}
+.tms button b{font-variant-numeric:tabular-nums;color:var(--acc)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;max-width:720px;margin:0 auto}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:54px;text-decoration:none;font-size:15px;font-weight:700;color:var(--mute)}
+.tabs a.on{color:var(--ink);box-shadow:inset 0 2px 0 var(--acc)}
+.ring{position:fixed;inset:0;z-index:9;background:color-mix(in srgb,var(--ink) 60%,transparent);display:grid;place-items:end center}
+.ring div{background:var(--acc);color:var(--on);padding:28px 24px calc(28px + env(safe-area-inset-bottom,0px));width:100%;max-width:720px;animation:pop .6s ease-in-out infinite alternate}
+.ring p{margin:0;opacity:.85}
+.ring h2{font-size:40px;letter-spacing:-.035em;margin:6px 0 4px}
+.ring button{width:100%;min-height:58px;margin-top:18px;font-size:19px;background:var(--on);color:#141414;font-weight:700}
+@keyframes pop{to{filter:brightness(1.08)}}
+</style>
+<nav class="dock" id="dock" aria-label="Navigácia"><div class="tms" id="tms"></div><div class="tabs"><a href="#" id="tab-r">Recepty</a><a href="#nakup" id="tab-s"><span id="tab-sn">Nákup</span></a></div></nav>
+<div id="ringbox"></div>
+
+<script>
+{
+const ART={
+brulee(){const fl=Array.from({length:12},(_,i)=>{const x=96+i*15;return `<path d="M${x} 116 L${x+2+(x-180)*0.05} 192" stroke="#D9CCBA" stroke-width="3"/>`}).join('');
+return `<svg viewBox="0 0 360 240" role="img" aria-label="Crème brûlée s karamelovou kôrkou a lyžičkou"><defs><linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFAE45"/><stop offset="1" stop-color="#97460F"/></linearGradient><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E2D5C3"/></linearGradient></defs>
+<ellipse cx="184" cy="214" rx="146" ry="20" fill="#000" opacity=".13"/><ellipse cx="180" cy="200" rx="154" ry="32" fill="#E6D3B9"/><ellipse cx="180" cy="196" rx="126" ry="24" fill="#F7EEE2"/>
+<path d="M78 112 L92 190 Q180 208 268 190 L282 112Z" fill="url(#gr)"/>${fl}<path d="M210 112 L282 112 L268 190 Q245 197 220 200Z" fill="#7A5A3A" opacity=".08"/>
+<ellipse cx="180" cy="112" rx="104" ry="27" fill="#FFFFFF"/><ellipse cx="180" cy="112" rx="93" ry="21" fill="url(#gc)"/><ellipse cx="148" cy="104" rx="36" ry="6" fill="#FFE1A3" opacity=".75"/>
+<path d="M120 116 l20 -7 l12 9 l24 -5 l10 6 M196 104 l16 11 l22 -4 l14 6" stroke="#5E2706" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<g transform="rotate(-24 250 96)"><rect x="248" y="88" width="104" height="11" rx="5.5" fill="#BDB5AA"/><rect x="248" y="88" width="104" height="4" rx="2" fill="#E4DED6"/><ellipse cx="236" cy="94" rx="24" ry="14" fill="#CFC8BE"/><ellipse cx="231" cy="90" rx="12" ry="6" fill="#FFFFFF" opacity=".7"/></g>
+<circle cx="66" cy="196" r="10" fill="#B8243F"/><circle cx="62" cy="192" r="3" fill="#E9667E"/><circle cx="84" cy="206" r="8" fill="#A21F38"/><path d="M290 205 q14 -16 30 -6 q-14 14 -30 6z" fill="#5E8C36"/></svg>`},
+pizza(){const ch=[[92,80,20,10],[140,78,22,11],[118,100,26,12],[84,104,18,9],[152,104,20,10],[116,72,16,8],[100,120,18,8],[138,122,18,8]].map(c=>`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${c[2]}" ry="${c[3]}" fill="#F5D575"/>`).join('');
+const sal=[[96,84],[146,90],[122,112],[78,100],[160,108],[112,128],[132,70]].map(c=>`<ellipse cx="${c[0]}" cy="${c[1]+1.5}" rx="10" ry="6" fill="#6E1C16"/><ellipse cx="${c[0]}" cy="${c[1]}" rx="10" ry="6" fill="#B23B2E"/><circle cx="${c[0]-3}" cy="${c[1]-1}" r="1.5" fill="#EBA08E"/><circle cx="${c[0]+3}" cy="${c[1]+2}" r="1.5" fill="#EBA08E"/>`).join('');
+const ham=[[108,90,-10],[136,100,14],[90,118,8],[150,80,-20],[120,62,6]].map(c=>`<rect x="${c[0]-7}" y="${c[1]-4}" width="14" height="8" rx="2" fill="#E8A2A0" transform="rotate(${c[2]} ${c[0]} ${c[1]})"/>`).join('');
+const corn=[[104,76],[128,88],[88,92],[142,112],[110,108],[156,96],[98,130],[130,132],[80,112],[124,76],[166,90],[72,96]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="3" fill="#F7C93E"/>`).join('');
+return `<svg viewBox="0 0 240 180" role="img" aria-label="Pizza so šunkou, kukuricou, syrom a salámou"><ellipse cx="124" cy="160" rx="104" ry="14" fill="#000" opacity=".12"/><ellipse cx="120" cy="106" rx="112" ry="62" fill="#A8743F"/><ellipse cx="120" cy="100" rx="112" ry="62" fill="#D8A468"/><path d="M30 92 q90 -30 180 0" stroke="#C48E52" stroke-width="2" fill="none" opacity=".6"/><ellipse cx="120" cy="100" rx="96" ry="52" fill="#B9712C"/><ellipse cx="120" cy="96" rx="94" ry="50" fill="#E3A653"/><ellipse cx="114" cy="84" rx="40" ry="10" fill="#F2C27A" opacity=".6"/><ellipse cx="120" cy="98" rx="82" ry="42" fill="#C2381F"/>${ch}${ham}${corn}${sal}</svg>`},
+crinkles(){const ck=(x,y,r,s)=>{const p=[[-.45,-.25,.34,.2],[.3,-.3,.3,.18],[.05,.12,.4,.22],[-.4,.28,.26,.15],[.45,.2,.25,.16]].map(q=>`<ellipse cx="${x+q[0]*r}" cy="${y+q[1]*r*.62}" rx="${q[2]*r}" ry="${q[3]*r*.62}" fill="#FBF7F1"/>`).join('');return `<g transform="rotate(${s} ${x} ${y})"><ellipse cx="${x}" cy="${y+r*.18}" rx="${r}" ry="${r*.62}" fill="#24120A"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.62}" fill="#4A2617"/>${p}<path d="M${x-r*.6} ${y} q${r*.3} ${-r*.12} ${r*.55} ${r*.04} M${x+r*.1} ${y-r*.32} q${r*.2} ${r*.1} ${r*.5} ${r*.06}" stroke="#2A140B" stroke-width="2.2" fill="none"/></g>`};
+return `<svg viewBox="0 0 240 180" role="img" aria-label="Čokoládové crinkles s popraskaným práškovým cukrom"><ellipse cx="124" cy="160" rx="104" ry="13" fill="#000" opacity=".12"/><ellipse cx="120" cy="126" rx="110" ry="40" fill="#E3D4BF"/><ellipse cx="120" cy="122" rx="94" ry="32" fill="#F6EEE3"/>${ck(78,122,34,-6)}${ck(160,124,32,8)}${ck(120,104,36,0)}${ck(122,80,30,-4)}<circle cx="52" cy="146" r="2" fill="#FFF"/><circle cx="192" cy="150" r="2.4" fill="#FFF"/><circle cx="100" cy="150" r="1.8" fill="#FFF"/><circle cx="58" cy="132" r="3" fill="#3A1D10"/></svg>`}
+};
+
+const R=[
+{id:'pizza',img:'pizza.jpg',alt:'Upečená pizza nakrájaná na drevenej doske',pos:'72% 50%',name:'Pizza na plechu',meta:['asi 1 h 15 min','300 °C','okrúhla, 29 cm'],base:3,by:1,u:n=>n==1?'pizza':n<5?'pizze':'píz',
+g:[{t:'Cesto',i:[{k:'muka',a:440,u:'g',n:'hladká múka'},{k:'drozdie',a:10,u:'g',n:'sušené aktívne droždie'},{k:'cukor',a:3,u:'ČL',n:'cukor'},{k:'voda',a:298,u:'g',n:'teplá voda (40–45 °C)'},{k:'ocot',a:3,u:'ČL',n:'biely ocot'},{k:'olej',a:2,u:'ČL',n:'olivový olej'},{k:'sol',a:1.5,u:'ČL',n:'soľ'}]},
+{t:'Paradajkový základ',i:[{k:'rajc',a:400,u:'g',n:'krájané paradajky v plechovke (Baresa Chopped)'},{k:'olej2',a:1,u:'PL',n:'olivový olej'},{k:'sol2',a:.5,u:'ČL',n:'soľ'},{k:'oregano',a:.5,u:'ČL',n:'oregano'},{k:'cuk2',n:'cukor',x:'štipka'},{k:'kor',n:'korenie a chilli',x:'podľa chuti'},{k:'cesnak',a:1,u:'strúčik',n:'cesnak (voliteľne)',fix:1}]},
+{t:'Obloženie',i:[{k:'sunka',n:'šunka',x:'podľa chuti'},{k:'kukurica',a:[6,9],u:'PL',n:'sterilizovaná kukurica, scedená'},{k:'gouda',a:240,u:'g',n:'Gouda'},{k:'maas',a:60,u:'g',n:'Maasdamer'},{k:'salama',n:'saláma',x:'podľa chuti'}]}],
+s:[{h:'Speň droždie',x:'Do {voda} teplej vody vsyp {drozdie} droždia a {cukor} cukru. Premiešaj a nechaj odstáť, kým sa na povrchu urobí pena.',tm:600,tl:'Droždie'},
+{h:'Pridaj ocot a olej',x:'Do vody s droždím vmiešaj {ocot} octu a {olej} olivového oleja.'},
+{h:'Zamies s múkou',x:'Pridaj {muka} múky a v robote s hákom mieša 1–2 minúty na najnižšej rýchlosti, kým sa všetko spojí.',tm:120,tl:'Miesenie'},
+{h:'Nechaj odpočívať',x:'Cesto nechaj 10 minút odpočívať. Medzitým zapni rúru na 300 °C (horný a dolný ohrev) s plechom otočeným hore dnom v strede. Musí sa rozpaľovať aspoň 30 minút.',tm:600,tl:'Odpočinok'},
+{h:'Pridaj soľ a mies',x:'Pridaj {sol} soli a mies 5–6 minút, kým je cesto hladké a pružné.',tm:360,tl:'Miesenie'},
+{h:'Rozdeľ cesto',x:'Rozdeľ cesto na {N} gule, každú asi 260 g.'},
+{h:'Vyvaľkaj',x:'Každú guľu vyvaľkaj medzi dvoma naolejovanými papiermi na pečenie na kruh s priemerom asi 29 cm a hrúbkou 3–4 mm. Zo silikónovej podložky prenes cesto na papier otočením.'},
+{h:'Nechaj kysnúť',x:'Vyvaľkané pizze prikry a nechaj 30 minút kysnúť. Medzitým priprav paradajkový základ, je to ďalší krok.',tm:1800,tl:'Kysnutie'},
+{h:'Paradajkový základ',x:'Paradajky ({rajc}) sceď 5 minút a použi to, čo ostane v sitku. Pridaj {olej2} oleja, {sol2} soli, {oregano} oregana, štipku cukru, korenie, chilli a podľa chuti {cesnak} cesnaku. Rozmixuj tyčovým mixérom 20–30 sekúnd do hladka.',tm:300,tl:'Cedenie'},
+{h:'Oblož pizze',x:'Na každú pizzu natri 4–5 PL základu. Potom v tomto poradí: šunka, kukurica (spolu {kukurica}), syr (spolu {gouda} Goudy a {maas} Maasdameru) a navrch saláma.'},
+{h:'Peč',x:'Pizzu presuň na rozpálený plech aj s papierom. Papier môžeš po 2–3 minútach vytiahnuť. Peč spolu 6–9 minút. Používaj hrubé chňapky, pri 300 °C sa tenká chňapka zničí.',tm:480,tl:'Pizza v rúre'},
+{h:'Nechaj postáť',x:'Nechaj pizzu 5 minút postáť a potom krájaj. Pred ďalšou pizzou nechaj plech 5 minút znova rozpáliť.',tm:300,tl:'Postáť'}],
+w:'Pri 300 °C sa tenká chňapka zničí. Používaj len hrubé a kvalitné chňapky.'},
+{id:'crinkles',img:'crinkles.jpg',alt:'Kôpka čokoládových crinkles s práškovým cukrom',pos:'66% 55%',name:'Čokoládové crinkles',meta:['asi 2 h','z toho 30 min práce','175 °C'],base:24,by:6,u:()=>'kusov',
+g:[{t:'Cesto',i:[{k:'coko',a:80,u:'g',n:'horká čokoláda (aspoň 60 %)'},{k:'maslo',a:70,u:'g',n:'maslo'},{k:'vajcia',a:2,u:'ks',n:'vajcia'},{k:'cukor',a:150,u:'g',n:'kryštálový cukor'},{k:'vanil',a:1,u:'ČL',n:'vanilkový cukor'},{k:'muka',a:160,u:'g',n:'hladká múka'},{k:'kakao',a:47,u:'g',n:'kakao (holandské, nesladené)'},{k:'prasok',a:1,u:'ČL',n:'prášok do pečiva'},{k:'sol',n:'soľ',x:'štipka'}]},
+{t:'Na obalenie',i:[{k:'cukorK',a:30,u:'g',n:'kryštálový cukor'},{k:'praskovy',a:60,u:'g',n:'práškový cukor'}]}],
+s:[{h:'Rozpusti čokoládu',x:'{coko} čokolády nalámaj a s {maslo} masla rozpusti v mikrovlnke (po 20 sekundách, vždy premiešaj) alebo vo vodnom kúpeli. Do čokolády sa nesmie dostať voda. Nechaj vychladnúť, kým je len vlažná.',tm:600,tl:'Čokoláda chladne'},
+{h:'Vyšľahaj vajcia',x:'{vajcia} vajcia vyšľahaj s {cukor} cukru a {vanil} vanilkového cukru, kým zosvetlejú a zhustnú.',tm:180,tl:'Šľahanie'},
+{h:'Spoj s čokoládou',x:'Vlažnú čokoládu nalievaj tenkým prúdom a stále miešaj stierkou, kým nie je zmes jednoliato hnedá a lesklá.'},
+{h:'Pridaj suché suroviny',x:'{muka} múky, {kakao} kakaa, {prasok} prášku do pečiva a štipku soli preosej do misky a krátko vmiešaj, kým zmizne múka. Cesto bude riedke a lepivé.'},
+{h:'Vychlaď cesto',x:'Misku prikry a daj aspoň na hodinu do chladničky. Pokojne ju tam môžeš nechať aj cez noc.',tm:3600,tl:'Chladenie'},
+{h:'Predhrej rúru',x:'Rúru predhrej na 175 °C (horný a dolný ohrev) alebo na 165 °C s ventilátorom. Plech vylož papierom na pečenie.',tm:900,tl:'Rúra'},
+{h:'Vyguľkaj a obaľ',x:'Vyformuj asi {N} guliek veľkých ako vlašský orech. Každú obaľ najprv v kryštálovom cukre ({cukorK}) a potom v hrubej vrstve práškového cukru ({praskovy}). Ukladaj ich 5 cm od seba.'},
+{h:'Peč',x:'Peč asi 15 minút, od 13. minúty kontroluj. Sú hotové, keď sú popraskané, na okrajoch pevné a v strede ešte mäkké.',tm:900,tl:'Crinkles v rúre'},
+{h:'Nechaj vychladnúť',x:'Nechaj ich 5 minút na plechu, potom ich presuň na mriežku.',tm:300,tl:'Chladnutie'}],
+w:'Ruky si pri guľkaní mierne navlhči. Práškového cukru nanes radšej viac, inak sa vsiakne. V uzavretej plechovke vydržia mäkké asi týždeň.'}
+];
+const RB=Object.fromEntries(R.map(r=>[r.id,r]));
+
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const S={por:ld('cb-por',{}),chk:ld('cb-chk',{}),step:ld('cb-step',{}),shop:ld('cb-shop',[]),tm:ld('cb-tm',{})};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const app=$('app');
+
+const q4=v=>{const w=Math.round(Math.max(v,.25)*4)/4,i=Math.floor(w),f=w-i,fr=['','¼','½','¾'][Math.round(f*4)];return (i?String(i):'')+fr||'0'};
+const num=(v,u)=>(u=='g'||u=='ml')?String(Math.max(1,v>=100?Math.round(v/5)*5:Math.round(v))):q4(v);
+const por=r=>S.por[r.id]||r.base;
+const fac=r=>por(r)/r.base;
+const amt=(it,f)=>{if(it.a==null)return it.x;const ff=it.fix?1:f;return (Array.isArray(it.a)?it.a.map(x=>num(x*ff,it.u)).join('–'):num(it.a*ff,it.u))+' '+it.u};
+const items=r=>r.g.flatMap(g=>g.i);
+const fill=(r,t)=>{const m=Object.fromEntries(items(r).map(i=>[i.k,i])),f=fac(r);return esc(t).replace(/\{(\w+)\}/g,(x,k)=>k=='N'?`<b>${por(r)}</b>`:m[k]?`<b>${esc(amt(m[k],f))}</b>`:x)};
+const mmss=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${c}`:`${m}:${c}`};
+
+function home(){
+app.innerHTML=`<section class="hero"><h1>Čo dnes uvaríme?</h1><p>Naše overené recepty, krok za krokom.</p></section>
+<div class="sec"><h2>Recepty</h2><span class="mute">${R.length}</span></div>
+<div class="cards">${R.map(r=>`<a class="rc" href="#${r.id}"><div class="pic"><img src="${r.img}" alt="${r.alt}" style="object-position:${r.pos}"></div><div><h2>${r.name}</h2><p>${r.base} ${r.u(r.base)} · ${r.meta[0]}</p><p>${r.s.length} krokov</p></div></a>`).join('')}</div>`}
+
+function recipe(r){
+const f=fac(r),ck=S.chk[r.id]||{};
+app.innerHTML=`<a class="back" href="#">← Recepty</a><div class="art bleed"><img src="${r.img}" alt="${r.alt}" style="object-position:${r.pos}"></div>
+<div class="rh"><h1>${r.name}</h1><div class="chips">${r.meta.map(m=>`<span class="chip">${m}</span>`).join('')}</div></div>
+<div class="por"><span class="lb">Množstvo</span><button id="pm" aria-label="Menej porcií">−</button><div class="n" aria-live="polite">${por(r)}<small>${r.u(por(r))}</small></div><button id="pp" aria-label="Viac porcií">+</button></div>
+<div class="acts"><a href="#${r.id}-varenie" style="display:contents"><button class="pri" id="go" tabindex="-1">${(S.step[r.id]||0)>0?`Pokračovať vo varení (krok ${S.step[r.id]+1})`:'Začať variť'}</button></a><button id="tobuy">Do nákupu</button><button id="clr">Zrušiť odškrtnutie</button></div>
+<p class="note" id="buymsg" aria-live="polite"></p>
+${r.g.map(g=>`<h3 class="grp">${g.t}</h3><ul class="ing">${g.i.map(i=>`<li><label><input type="checkbox" id="chk-${r.id}-${i.k}" data-k="${i.k}" ${ck[i.k]?'checked':''}><span><span class="a">${esc(amt(i,f))}</span> ${esc(i.n)}</span></label></li>`).join('')}</ul>`).join('')}
+<div class="sec"><h2>Postup</h2><span class="mute">${r.s.length} krokov</span></div>
+<ol class="steps">${r.s.map((s,i)=>`<li><span class="k">${i+1}</span><div><h3>${s.h}</h3><p>${fill(r,s.x)}</p>${s.tm?`<span class="tb">Časovač ${mmss(s.tm)}</span>`:''}</div></li>`).join('')}</ol>
+<div class="warn">${r.w}</div>`;
+const ch=d=>{const n=Math.max(r.by,por(r)+d*r.by);S.por[r.id]=n;sv('cb-por',S.por);recipe(r)};
+$('pm').onclick=()=>ch(-1);$('pp').onclick=()=>ch(1);
+$('go').onclick=()=>{location.hash=r.id+'-varenie'};
+app.querySelectorAll('.ing input').forEach(c=>c.onchange=()=>{const o=S.chk[r.id]||(S.chk[r.id]={});o[c.dataset.k]=c.checked;sv('cb-chk',S.chk)});
+$('clr').onclick=()=>{S.chk[r.id]={};sv('cb-chk',S.chk);recipe(r)};
+$('tobuy').onclick=()=>{let n=0;items(r).forEach(i=>{const t=i.a==null?`${i.n} (${i.x})`:`${amt(i,fac(r))} ${i.n}`;if(!S.shop.some(x=>x.t==t&&x.s==r.name)){S.shop.push({id:Date.now()+'-'+n,t,s:r.name,d:false});n++}});sv('cb-shop',S.shop);tabs();$('buymsg').textContent=n?`Pridané do nákupu: ${n} položiek.`:'Všetko už v nákupe je.'};
+}
+
+let wl=null,wlState='';
+async function lockOn(){if(wl)return;try{wl=await navigator.wakeLock.request('screen');wlState='on';wl.addEventListener('release',()=>{wl=null;wlState='';wlShow()})}catch(e){wlState='no'}wlShow()}
+function lockOff(){try{wl&&wl.release()}catch(e){}wl=null}
+function wlShow(){const e=$('wl');if(!e)return;e.className='wl'+(wlState=='on'?' on':'');e.innerHTML=`<b></b>${wlState=='on'?'Displej ostane zapnutý':wlState=='no'?'Prehliadač nedovolil držať displej zapnutý':'Zapínam displej…'}`}
+
+function cook(r){
+let i=Math.min(S.step[r.id]||0,r.s.length-1);const s=r.s[i],key=r.id+'-'+i,t=S.tm[key];
+app.innerHTML=`<section class="cook"><div class="ch"><a href="#${r.id}" style="display:contents"><button class="x" aria-label="Zavrieť režim varenia">×</button></a><span class="c">${r.name}</span></div>
+<div class="bar"><i style="width:${(i+1)/r.s.length*100}%"></i></div><div class="wl" id="wl"></div>
+<div class="bign"><b>${i+1}</b><span>z ${r.s.length}</span></div><h2>${s.h}</h2><p class="tx">${fill(r,s.x)}</p>
+${s.tm?`<div class="tmr${t&&t.end?' run':''}"><div class="top2"><span class="t" data-tk="${key}">${mmss(t?left(t):s.tm)}</span><span class="l">${s.tl}</span></div><div class="row">${!t?`<button class="pri" data-a="go">Spustiť časovač</button>`:t.end?`<button data-a="pause">Pauza</button><button data-a="plus">+1 min</button><button data-a="reset">Zrušiť</button>`:`<button class="pri" data-a="go">Pokračovať</button><button data-a="reset">Zrušiť</button>`}</div></div>`:''}
+<div class="nav"><button id="prev" ${i==0?'aria-disabled="true"':''}>← Späť</button><button class="pri" id="next">${i==r.s.length-1?'Hotovo':'Ďalší krok →'}</button></div></section>`;
+wlShow();lockOn();
+const go=d=>{const n=i+d;if(n<0)return;if(n>=r.s.length){S.step[r.id]=0;sv('cb-step',S.step);location.hash=r.id;return}S.step[r.id]=n;sv('cb-step',S.step);cook(r);scrollTo(0,0)};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a=='go')tStart(key,s.tm,s.tl,r.id,i);if(a=='pause')tPause(key);if(a=='plus')tPlus(key);if(a=='reset')tReset(key);cook(r)});
+const sec=app.querySelector('.cook');let x0=null;sec.ontouchstart=e=>{x0=e.touches[0].clientX};sec.ontouchend=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>70)go(dx<0?1:-1)};
+}
+
+function shop(){
+const L=S.shop;
+app.innerHTML=`<section class="shop"><h1>Nákupný zoznam</h1>
+<form class="add" id="af"><input id="shop-in" placeholder="Napríklad mlieko" autocomplete="off" aria-label="Nová položka"><button class="pri" type="submit">Pridať</button></form>
+${L.length?`<ul class="sl">${L.map(x=>`<li><label><input type="checkbox" data-id="${esc(x.id)}" ${x.d?'checked':''}><span>${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</span></label></li>`).join('')}</ul>
+<div class="sa"><button id="cp">Kopírovať zoznam</button><button id="rmd">Zmazať odškrtnuté</button><button id="rma">Vymazať všetko</button></div><p class="note" id="smsg" aria-live="polite"></p>`
+:`<div class="empty"><p>Zoznam je prázdny. Otvor recept a ťukni na „Do nákupu“, alebo sem dopíš vlastnú položku.</p></div>`}</section>`;
+$('af').onsubmit=e=>{e.preventDefault();const v=$('shop-in').value.trim();if(!v)return;S.shop.unshift({id:Date.now()+'',t:v,s:'',d:false});sv('cb-shop',S.shop);shop();tabs();$('shop-in').focus()};
+app.querySelectorAll('.sl input').forEach(c=>c.onchange=()=>{const x=S.shop.find(y=>y.id==c.dataset.id);if(x){x.d=c.checked;sv('cb-shop',S.shop);tabs()}});
+if(!L.length)return;
+$('rmd').onclick=()=>{S.shop=S.shop.filter(x=>!x.d);sv('cb-shop',S.shop);shop();tabs()};
+const ra=$('rma');ra.onclick=()=>{if(ra.dataset.c){S.shop=[];sv('cb-shop',S.shop);shop();tabs()}else{ra.dataset.c=1;ra.textContent='Naozaj vymazať?'}};
+$('cp').onclick=async()=>{const txt=S.shop.filter(x=>!x.d).map(x=>'- '+x.t).join('\n');try{await navigator.clipboard.writeText(txt);$('smsg').textContent='Skopírované.'}catch(e){$('smsg').textContent='Kopírovanie sa nepodarilo.'}};
+}
+
+function tabs(){const h=location.hash.slice(1);$('tab-r').className=h=='nakup'?'':'on';$('tab-s').className=h=='nakup'?'on':'';const n=S.shop.filter(x=>!x.d).length;$('tab-sn').textContent=n?`Nákup (${n})`:'Nákup'}
+
+const left=t=>t.end?Math.max(0,(t.end-Date.now())/1000):t.left;
+const tSave=()=>sv('cb-tm',S.tm);
+function tStart(k,dur,l,rid,si){const t=S.tm[k]||{left:dur,l,rid,si};t.end=Date.now()+t.left*1000;S.tm[k]=t;tSave();dock(1)}
+function tPause(k){const t=S.tm[k];if(!t)return;t.left=left(t);t.end=null;tSave();dock(1)}
+function tPlus(k){const t=S.tm[k];if(!t)return;if(t.end)t.end+=60000;else t.left+=60;tSave()}
+function tReset(k){delete S.tm[k];tSave();dock(1)}
+
+let dk='';
+function dock(force){const ks=Object.keys(S.tm),sig=ks.map(k=>k+(S.tm[k].end?1:0)).join();if(force||sig!=dk){dk=sig;document.body.classList.toggle('has-t',ks.length>0);$('tms').innerHTML=ks.map(k=>{const t=S.tm[k];return `<button data-k="${k}"><span>${esc(t.l)}</span><b data-tk="${k}">${mmss(left(t))}</b>${t.end?'':' (pauza)'}</button>`}).join('');$('tms').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=S.tm[b.dataset.k];S.step[t.rid]=t.si;sv('cb-step',S.step);if(location.hash=='#'+t.rid+'-varenie')route();else location.hash=t.rid+'-varenie'})}}
+
+let ac=null;
+function unlock(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume()}catch(e){}}
+addEventListener('pointerdown',unlock,{capture:true});
+function beep(){try{unlock();const t0=ac.currentTime;[0,.3,.6].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.4,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.25);o.connect(g).connect(ac.destination);o.start(t0+d);o.stop(t0+d+.27)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+let ringing=[],rIv=null;
+function ring(k){if(!ringing.includes(k))ringing.push(k);showRing();beep();if(!rIv)rIv=setInterval(()=>{ringing.length?beep():(clearInterval(rIv),rIv=null)},2500)}
+function showRing(){const b=$('ringbox');if(!ringing.length){b.innerHTML='';return}const t=S.tm[ringing[0]];b.innerHTML=`<div class="ring" role="alertdialog" aria-label="Časovač skončil"><div><p class="mute">Časovač skončil</p><h2>${esc(t?t.l:'Hotovo')}</h2><p>${esc(t&&RB[t.rid]?RB[t.rid].name:'')}</p><button class="pri" id="rok">OK, mám to</button></div></div>`;$('rok').onclick=()=>{const k=ringing.shift();delete S.tm[k];tSave();dock(1);showRing();if(location.hash.endsWith('-varenie'))route()};$('rok').focus()}
+
+setInterval(()=>{const now=Date.now();for(const k in S.tm){const t=S.tm[k];if(t.end&&now>=t.end){t.end=null;t.left=0;tSave();ring(k)}}document.querySelectorAll('[data-tk]').forEach(e=>{const t=S.tm[e.dataset.tk];if(t)e.textContent=mmss(left(t))});dock()},500);
+
+function route(){const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^(\w+)-varenie$/);
+if(!m)lockOff();
+if(h=='nakup')shop();else if(m&&RB[m[1]])cook(RB[m[1]]);else if(RB[h])recipe(RB[h]);else home();tabs()}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&location.hash.endsWith('-varenie')){wl=null;lockOn()}});
+
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({h:location.hash}));
+const start=d=>{if(d&&d.h&&!location.hash)location.hash=d.h;route();dock(1);for(const k in S.tm){const t=S.tm[k];if(!t.end&&t.left<=0)ring(k)}};
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
